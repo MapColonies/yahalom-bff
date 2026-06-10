@@ -79,7 +79,7 @@
     "supertest": "^7.2.2",
     "ts-jest": "^29.4.11",
     "tsc-alias": "^1.8.17",
-    "typescript": "^5.9.3",
+    "typescript": "^6.0.3",
     "vitest": "^4.0.18"
   }
 }
