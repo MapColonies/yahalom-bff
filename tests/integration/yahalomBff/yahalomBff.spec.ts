@@ -51,8 +51,4 @@ describe('yahalomBff', function () {
       expect(configuration.ObstaclesLayerSettings).toEqual(defaultConfig.ObstaclesLayerSettings);
     });
   });
-
-  describe('Sad Path - 4xx', function () {});
-
-  describe('Bad Path - 5xx', function () {});
 });

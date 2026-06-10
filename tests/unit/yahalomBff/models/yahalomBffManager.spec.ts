@@ -19,7 +19,7 @@ describe('YahalomBffManager', function () {
     manager = new YahalomBffManager(await jsLogger({ enabled: false }), config);
   });
 
-  describe('Happy Path', function () {
+  describe('getConfigurations', function () {
     it('should return the full configuration from config.getAll', function () {
       const result = manager.getConfigurations();
 
@@ -29,8 +29,4 @@ describe('YahalomBffManager', function () {
       expect(result.TerrainsFolderPath).toBe(defaultConfig.TerrainsFolderPath);
     });
   });
-
-  describe('Sad Path - 4xx', function () {});
-
-  describe('Bad Path - 5xx', function () {});
 });
