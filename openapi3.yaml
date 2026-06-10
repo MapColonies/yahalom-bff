@@ -1,68 +1,25 @@
 openapi: 3.0.1
 info:
-  title: service-name
-  description: basic template for map colonies service
+  title: yahalom-bff
+  description: BFF for serving Yahalom 3D client configuration
   version: 1.0.0
   license:
     name: MIT
     url: https://opensource.org/licenses/MIT
 paths:
-  /anotherResource:
+  /yahalomBff:
     get:
-      operationId: getAnotherResource
+      operationId: getYahalomConfiguration
       tags:
-        - anotherResource
-      summary: gets the resource
+        - yahalomBff
+      summary: gets the Yahalom 3D client configuration
       responses:
         200:
           description: OK
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/anotherResource'
-        400:
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/error'
-  /resourceName:
-    get:
-      operationId: getResourceName
-      tags:
-        - resourceName
-      summary: gets the resource
-      responses:
-        200:
-          description: OK
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/resource'
-        400:
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/error'
-    post:
-      operationId: createResource
-      tags:
-        - resourceName
-      summary: creates a new record of type resource
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: '#/components/schemas/resource'
-      responses:
-        201:
-          description: created
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/resource'
+                $ref: '#/components/schemas/yahalomConfiguration'
         400:
           description: Bad Request
           content:
@@ -80,27 +37,572 @@ components:
       properties:
         message:
           type: string
-    resource:
+    yahalomConfiguration:
+      type: object
+      description: Yahalom 3D client configuration schema
+      properties:
+        TerrainsFolderPath:
+          type: string
+        MapsColoniesURL:
+          type: string
+        MapsColoniesToken:
+          type: string
+        WmsOrWmtsUrl:
+          type: string
+        PowerlinesPaths:
+          $ref: '#/components/schemas/powerlinesPaths'
+        BundlesConfiguration:
+          $ref: '#/components/schemas/bundlesConfiguration'
+        MainMapsConfig:
+          $ref: '#/components/schemas/mainMapsConfig'
+        SetupPath:
+          type: string
+        ReleaseNotesImagePath:
+          type: string
+        AppVersionConfigPath:
+          type: string
+        AnalyticsFolderPath:
+          type: string
+        YahalomAnalyticsFolderPath:
+          type: string
+        MapsToPreInstallFolderPath:
+          type: string
+        ThumbnailsPath:
+          type: string
+        MinimapsPath:
+          type: string
+        SupportChatUrl:
+          type: string
+        TamarApiConfig:
+          $ref: '#/components/schemas/tamarApiConfig'
+        StatusBarLabel:
+          type: string
+        VectorIntelligenceConfigs:
+          type: array
+          items:
+            $ref: '#/components/schemas/vectorIntelligenceConfig'
+        PitchRtiZipPath:
+          type: string
+        AutoTilesetTogglingExclusionList:
+          type: array
+          items:
+            type: string
+        TogglingMapClusters:
+          type: array
+          items:
+            $ref: '#/components/schemas/togglingMapCluster'
+        DefaultAutoTogglingMethod:
+          type: string
+          enum:
+            - NoAutoToggling
+            - IndividualMaps
+            - Clusters
+        VectorApiWrappersConfiguration:
+          $ref: '#/components/schemas/vectorApiWrappersConfiguration'
+        SystemLogConfiguration:
+          $ref: '#/components/schemas/systemLogConfiguration'
+        PolygonParameters:
+          $ref: '#/components/schemas/polygonParameters'
+        LineParameters:
+          $ref: '#/components/schemas/lineParameters'
+        TextSizes:
+          $ref: '#/components/schemas/textSizes'
+        GeocodingConfig:
+          $ref: '#/components/schemas/geocodingConfig'
+        NominatimOsmConfig:
+          $ref: '#/components/schemas/nominatimOsmConfig'
+        GeoMediaConfig:
+          $ref: '#/components/schemas/geoMediaConfig'
+        EntityInfoConfiguration:
+          $ref: '#/components/schemas/entityInfoConfiguration'
+        ObstaclesLayerSettings:
+          $ref: '#/components/schemas/obstaclesLayerSettings'
+    powerlinesPaths:
       type: object
       required:
-        - id
-        - name
-        - description
+        - PathToSmall
+        - PathToBig
       properties:
-        id:
-          type: number
-          format: int64
-        name:
+        PathToSmall:
           type: string
-        description:
+        PathToBig:
           type: string
-    anotherResource:
+      additionalProperties: false
+    bundlesConfiguration:
       type: object
       required:
-        - kind
-        - isAlive
+        - PathToSpritesBundle
       properties:
-        kind:
+        PathToSpritesBundle:
           type: string
-        isAlive:
+      additionalProperties: false
+    mainMapsConfig:
+      type: object
+      properties:
+        TerrainUrl:
+          type: string
+        CatalogUrl:
+          type: string
+        Token:
+          type: string
+        MainMapsFilter:
+          type: array
+          items:
+            type: string
+        UseEllipsoidTerrain:
           type: boolean
+        MaxCatalogRecords:
+          type: integer
+        ExtraMaps:
+          type: array
+          items:
+            $ref: '#/components/schemas/extraMap'
+        MapsOrder:
+          type: array
+          items:
+            type: string
+        DefaultMap:
+          type: string
+        DefaultMiniMap:
+          type: string
+        DefaultLocalMap:
+          type: string
+        HiddenMaps:
+          type: array
+          items:
+            type: string
+        CompositeMaps:
+          type: array
+          items:
+            $ref: '#/components/schemas/compositeMap'
+      additionalProperties: false
+    extraMap:
+      type: object
+      required:
+        - Identifier
+        - MenuName
+        - MenuIcon
+        - TilesetSource
+        - TileUrlTemplate
+        - Format
+        - TileMatrixSetID
+        - Style
+        - UseGeographicProjection
+      properties:
+        Identifier:
+          type: string
+        MenuName:
+          type: string
+        MenuIcon:
+          type: string
+        TilesetSource:
+          type: string
+        TileUrlTemplate:
+          type: string
+        Format:
+          type: string
+        TileMatrixSetID:
+          type: string
+        Style:
+          type: string
+        UseGeographicProjection:
+          type: boolean
+      additionalProperties: false
+    compositeMap:
+      type: object
+      required:
+        - Identifier
+        - Name
+        - Content
+      properties:
+        Identifier:
+          type: string
+        Name:
+          type: string
+        Content:
+          type: array
+          items:
+            type: string
+      additionalProperties: false
+    tamarApiConfig:
+      type: object
+      required:
+        - Enabled
+        - BaseUrl
+      properties:
+        Enabled:
+          type: boolean
+        BaseUrl:
+          type: string
+      additionalProperties: false
+    vectorIntelligenceConfig:
+      type: object
+      required:
+        - GeoJsonFilePath
+        - DataType
+      properties:
+        GeoJsonFilePath:
+          type: string
+        DataType:
+          type: string
+      additionalProperties: false
+    togglingMapCluster:
+      type: object
+      required:
+        - Name
+        - MapIds
+      properties:
+        Name:
+          type: string
+        MapIds:
+          type: array
+          items:
+            type: string
+      additionalProperties: false
+    vectorApiWrappersConfiguration:
+      type: object
+      properties:
+        IsMock:
+          type: boolean
+        ConsumingAppName:
+          type: string
+        OutforcesConfig:
+          $ref: '#/components/schemas/outforcesConfig'
+        TreeOfKnowledgeConfig:
+          $ref: '#/components/schemas/treeOfKnowledgeConfig'
+        AirForceConfig:
+          $ref: '#/components/schemas/airForceConfig'
+      additionalProperties: false
+    outforcesConfig:
+      type: object
+      required:
+        - ApiUrl
+        - AuthenticationToken
+      properties:
+        ApiUrl:
+          type: string
+        AuthenticationToken:
+          type: string
+      additionalProperties: false
+    treeOfKnowledgeConfig:
+      type: object
+      required:
+        - TablesApiUrl
+        - RequiredHeaders
+      properties:
+        TablesApiUrl:
+          type: string
+        RequiredHeaders:
+          type: object
+          additionalProperties:
+            type: string
+      additionalProperties: false
+    airForceConfig:
+      type: object
+      required:
+        - BaseUrl
+        - ApiKey
+        - RequiredHeaders
+      properties:
+        BaseUrl:
+          type: string
+        ApiKey:
+          type: string
+        RequiredHeaders:
+          type: object
+          additionalProperties:
+            type: string
+      additionalProperties: false
+    systemLogConfiguration:
+      type: object
+      properties:
+        EnablePublishingAnalytics:
+          type: boolean
+        EnablePublishingTempAnalytics:
+          type: boolean
+        ApplicationUsageConfiguration:
+          $ref: '#/components/schemas/applicationUsageConfiguration'
+        LocationPublishConfiguration:
+          $ref: '#/components/schemas/locationPublishConfiguration'
+        PerformanceUsageConfiguration:
+          $ref: '#/components/schemas/performanceUsageConfiguration'
+      additionalProperties: false
+    applicationUsageConfiguration:
+      type: object
+      properties:
+        Enable:
+          type: boolean
+        IdleIntervalInSeconds:
+          type: number
+        IdleThresholdInSeconds:
+          type: number
+      additionalProperties: false
+    locationPublishConfiguration:
+      type: object
+      properties:
+        Enable:
+          type: boolean
+        LocationPublishIntervalInSeconds:
+          type: number
+      additionalProperties: false
+    performanceUsageConfiguration:
+      type: object
+      properties:
+        Enable:
+          type: boolean
+        PerformanceSampleIntervalInSeconds:
+          type: number
+      additionalProperties: false
+    polygonParameters:
+      type: object
+      properties:
+        PolygonVolumeBufferHeightInMeters:
+          type: number
+        PolygonElevationHeightInMeters:
+          type: number
+        MaxSegmentLength:
+          type: number
+        MaxHeightDifference:
+          type: number
+      additionalProperties: false
+    lineParameters:
+      type: object
+      properties:
+        LineElevationHeightInMeters:
+          type: number
+      additionalProperties: false
+    textSizes:
+      type: object
+      properties:
+        VeryThinSize:
+          type: number
+        ThinSize:
+          type: number
+        MediumSize:
+          type: number
+        ThickSize:
+          type: number
+        VeryThickSize:
+          type: number
+      additionalProperties: false
+    geocodingConfig:
+      type: object
+      properties:
+        GeocodingBaseUrl:
+          type: string
+        LocationSearchConfig:
+          $ref: '#/components/schemas/geocodingSearchConfig'
+        RouteSearchConfig:
+          $ref: '#/components/schemas/geocodingSearchConfig'
+        ItemSearchConfig:
+          $ref: '#/components/schemas/geocodingSearchConfig'
+        ControlGridSearchConfig:
+          $ref: '#/components/schemas/geocodingSearchConfig'
+        MgrsSearchConfig:
+          $ref: '#/components/schemas/geocodingSearchConfig'
+        FeedbackConfig:
+          $ref: '#/components/schemas/feedbackConfig'
+      additionalProperties: false
+    geocodingSearchConfig:
+      type: object
+      properties:
+        Enabled:
+          type: boolean
+        Path:
+          type: string
+        Limit:
+          type: integer
+        DisableFuzziness:
+          type: boolean
+        MinSearchLetters:
+          type: integer
+        MaxSearchLetters:
+          type: integer
+      additionalProperties: false
+    feedbackConfig:
+      type: object
+      properties:
+        Enabled:
+          type: boolean
+        Path:
+          type: string
+        UserIdFormat:
+          type: string
+      additionalProperties: false
+    nominatimOsmConfig:
+      type: object
+      properties:
+        OSMBaseUrl:
+          type: string
+        Path:
+          type: string
+        MinSearchLetters:
+          type: integer
+        MaxSearchLetters:
+          type: integer
+        Limit:
+          type: integer
+        AdditionalHeaders:
+          type: object
+          additionalProperties:
+            type: string
+        Enabled:
+          type: boolean
+        UseToken:
+          type: boolean
+      additionalProperties: false
+    geoMediaConfig:
+      type: object
+      properties:
+        Enabled:
+          type: boolean
+        Providers:
+          type: array
+          items:
+            $ref: '#/components/schemas/geoMediaProvider'
+      additionalProperties: false
+    geoMediaProvider:
+      type: object
+      required:
+        - Method
+        - Url
+        - ResponseMapping
+      properties:
+        Method:
+          type: string
+        Url:
+          type: string
+        Body:
+          type: object
+          additionalProperties: true
+        ResponseMapping:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/geoMediaResponseMapping'
+      additionalProperties: false
+    geoMediaResponseMapping:
+      type: object
+      properties:
+        Path:
+          type: string
+        Transform:
+          type: string
+        ItemMapping:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/geoMediaFieldMapping'
+      additionalProperties: false
+    geoMediaFieldMapping:
+      type: object
+      properties:
+        Path:
+          type: string
+      additionalProperties: false
+    entityInfoConfiguration:
+      type: object
+      properties:
+        SelectedProvider:
+          type: string
+        Wfs:
+          $ref: '#/components/schemas/entityInfoWfsConfig'
+        Mqs:
+          $ref: '#/components/schemas/entityInfoMqsConfig'
+        FieldDisplay:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/entityFieldDisplay'
+      additionalProperties: false
+    entityInfoWfsConfig:
+      type: object
+      properties:
+        BaseUrl:
+          type: string
+        Path:
+          type: string
+        Layers:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/entityInfoWfsLayer'
+      additionalProperties: false
+    entityInfoWfsLayer:
+      type: object
+      properties:
+        IsEnabled:
+          type: boolean
+        SearchRadiusMeters:
+          type: number
+        TypeName:
+          type: string
+      additionalProperties: false
+    entityInfoMqsConfig:
+      type: object
+      properties:
+        BaseUrl:
+          type: string
+        DataStoreName:
+          type: string
+        Layers:
+          type: object
+          additionalProperties:
+            $ref: '#/components/schemas/entityInfoMqsLayer'
+      additionalProperties: false
+    entityInfoMqsLayer:
+      type: object
+      properties:
+        IsEnabled:
+          type: boolean
+        SearchRadiusMeters:
+          type: number
+        LayerId:
+          type: integer
+      additionalProperties: false
+    entityFieldDisplay:
+      type: object
+      properties:
+        ShowOnlyPinned:
+          type: boolean
+        HiddenFields:
+          type: array
+          items:
+            type: string
+        Fields:
+          type: array
+          items:
+            $ref: '#/components/schemas/entityDisplayField'
+      additionalProperties: false
+    entityDisplayField:
+      type: object
+      required:
+        - Key
+        - Label
+        - Pinned
+      properties:
+        Key:
+          type: string
+        Label:
+          type: string
+        Pinned:
+          type: boolean
+      additionalProperties: false
+    obstaclesLayerSettings:
+      type: object
+      properties:
+        Enabled:
+          type: boolean
+        Token:
+          type: string
+        BaseUrl:
+          type: string
+        Path:
+          type: string
+        TypeName:
+          type: string
+        PageSize:
+          type: integer
+        SortBy:
+          type: string
+        ShowDistance:
+          type: number
+        MaxObstaclesCount:
+          type: integer
+      additionalProperties: false

@@ -32,5 +32,60 @@
         "options": null
       }
     }
+  },
+  "TerrainsFolderPath": "/data/terrains",
+  "MapsColoniesURL": "https://maps.example.com",
+  "MapsColoniesToken": "example-token",
+  "WmsOrWmtsUrl": "https://wms.example.com",
+  "PowerlinesPaths": {
+    "PathToSmall": "/data/powerlines/small",
+    "PathToBig": "/data/powerlines/big"
+  },
+  "BundlesConfiguration": {
+    "PathToSpritesBundle": "/data/bundles/sprites"
+  },
+  "MainMapsConfig": {},
+  "SetupPath": "/data/setup",
+  "ReleaseNotesImagePath": "/data/release-notes",
+  "AppVersionConfigPath": "/data/app-version",
+  "AnalyticsFolderPath": "/data/analytics",
+  "YahalomAnalyticsFolderPath": "/data/yahalom-analytics",
+  "MapsToPreInstallFolderPath": "/data/maps-to-preinstall",
+  "ThumbnailsPath": "/data/thumbnails",
+  "MinimapsPath": "/data/minimaps",
+  "SupportChatUrl": "https://support.example.com",
+  "TamarApiConfig": {
+    "Enabled": false,
+    "BaseUrl": "https://tamar.example.com"
+  },
+  "StatusBarLabel": "Yahalom 3D",
+  "VectorIntelligenceConfigs": [
+    {
+      "GeoJsonFilePath": "/data/vector-intelligence/example.geojson",
+      "DataType": "example"
+    }
+  ],
+  "PitchRtiZipPath": "/data/pitch-rti.zip",
+  "AutoTilesetTogglingExclusionList": [],
+  "TogglingMapClusters": [
+    {
+      "Name": "default",
+      "MapIds": []
+    }
+  ],
+  "DefaultAutoTogglingMethod": "NoAutoToggling",
+  "VectorApiWrappersConfiguration": {},
+  "SystemLogConfiguration": {},
+  "PolygonParameters": {},
+  "LineParameters": {},
+  "TextSizes": {},
+  "GeocodingConfig": {},
+  "NominatimOsmConfig": {},
+  "GeoMediaConfig": {
+    "Enabled": false
+  },
+  "EntityInfoConfiguration": {},
+  "ObstaclesLayerSettings": {
+    "Enabled": false
   }
 }

@@ -1,7 +1,7 @@
 {
-  "name": "service-name",
+  "name": "yahalom-bff",
   "version": "1.0.0",
-  "description": "This is template for map colonies typescript service",
+  "description": "BFF for serving Yahalom 3D client configuration",
   "main": "./src/index.ts",
   "scripts": {
     "test:unit": "vitest run --coverage.enabled=false --project unit",
@@ -39,7 +39,7 @@
     "@map-colonies/openapi-express-viewer": "^5.0.0",
     "@map-colonies/prometheus": "^1.0.0",
     "@map-colonies/read-pkg": "^1.0.0",
-    "@map-colonies/schemas": "^1.18.0",
+    "@map-colonies/schemas": "https://ghatmpstorage.blob.core.windows.net/npm-packages/schemas-e0f1989a442119fe10ee7c5135c77c07ae98437f.tgz",
     "@map-colonies/tracing": "^1.0.0",
     "@map-colonies/tracing-utils": "^1.0.0",
     "@opentelemetry/api": "^1.9.1",
