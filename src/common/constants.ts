@@ -1,4 +1,6 @@
 import { readPackageJsonSync } from '@map-colonies/read-pkg';
+import type { threeDYahalomV1Type } from '@map-colonies/schemas';
+import type { components } from '@openapi';
 
 export const SERVICE_NAME = readPackageJsonSync().name ?? 'unknown_service';
 export const DEFAULT_SERVER_PORT = 80;
@@ -12,5 +14,12 @@ export const SERVICES = {
   CONFIG: Symbol('Config'),
   TRACER: Symbol('Tracer'),
   METRICS: Symbol('METRICS'),
+  HEALTH_CHECK: Symbol('HealthCheck'),
+  CONNECTION_MANAGER: Symbol('ConnectionManager'),
+  YAHALOM_BFF_REPOSITORY: Symbol('YahalomBffRepository'),
 } satisfies Record<string, symbol>;
 /* eslint-enable @typescript-eslint/naming-convention */
+
+export type YahalomConfiguration = threeDYahalomV1Type;
+
+export type YahalomConfigurationResponse = components['schemas']['yahalomConfiguration'];
